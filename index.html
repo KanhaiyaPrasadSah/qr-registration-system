@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secure Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; color: #333; }
+    form { display: flex; flex-direction: column; }
+    label { margin-top: 12px; font-weight: bold; }
+    input, textarea {
+      padding: 10px; margin-top: 4px;
+      border: 1px solid #ccc; border-radius: 4px;
+    }
+    input[type="checkbox"] { width: auto; margin-right: 8px; }
+    button {
+      background-color: #007bff; color: white;
+      padding: 12px; border: none; border-radius: 4px;
+      cursor: pointer; font-size: 16px; margin-top: 20px;
+    }
+    button:hover { background-color: #0056b3; }
+    .message { margin-top: 20px; font-weight: bold; color: green; text-align: center; }
+  </style>
+</head>
+<body>
+  <h2>Secure Registration Form</h2>
+  <form id="registrationForm">
+    <label>Name *</label>
+    <input type="text" name="name" required>
+
+    <label>Age *</label>
+    <input type="number" name="age" required>
+
+    <label>Phone Number *</label>
+    <input type="tel" name="phone" required>
+
+    <label>Email (Gmail only) *</label>
+    <input type="email" name="email" required pattern=".+@gmail\.com">
+
+    <label>Address *</label>
+    <textarea name="address" rows="3" required></textarea>
+
+    <label>
+      <input type="checkbox" name="confirmation" value="Yes" required>
+      The information provided by me is correct based on my knowledge.
+    </label>
+
+    <button type="submit">Register</button>
+    <div class="message" id="message"></div>
+  </form>
+
+  <script>
+    document.getElementById("registrationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      fetch("/register", {
+        method: "POST",
+        body: new URLSearchParams(formData)
+      })
+      .then(res => res.text())
+      .then(msg => {
+        document.getElementById("message").textContent = msg;
+        this.reset();
+      })
+      .catch(() => {
+        document.getElementById("message").textContent = "Error submitting form.";
+      });
+    });
+  </script>
+</body>
+</html>
